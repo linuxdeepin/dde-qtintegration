@@ -497,6 +497,8 @@ static bool enabledRTScreenScale()
 
 QDeepinTheme::QDeepinTheme()
 {
+    qApp->setProperty("_d_hasDeepinPlatformTheme", true);
+
 #if XDG_ICON_VERSION_MAR >= 3
     // 注意!!!, 此处还没有开始启动事件循环, 很多Qt类无法使用, 例如QTimer
     DEEPIN_QT_THEME::setFollowColorScheme = XdgIcon::setFollowColorScheme;
